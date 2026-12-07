@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pito · Gizlilik ve Destek</title>
+<style>
+  :root { --ink:#1d2433; --mute:#5b6475; --blue:#2b6cb0; --bg:#fbfaf7; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#eceff4; --mute:#a3abba; --blue:#7fb2ec; --bg:#14171d; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:28px; margin:32px 0 4px; }
+  h2 { font-size:20px; margin:28px 0 6px; }
+  p, li { color:var(--ink); }
+  em { color:var(--mute); font-style:normal; font-size:15px; }
+  a { color:var(--blue); }
+  hr { border:0; border-top:1px solid color-mix(in srgb, var(--mute) 30%, transparent); margin:48px 0 8px; }
+  .support { background:color-mix(in srgb, var(--blue) 10%, transparent); border-radius:14px; padding:14px 18px; margin-top:16px; }
+  nav a { margin-right:14px; font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#en">English</a><a href="#destek">Destek / Support</a></nav>
+<h1>Pito · Gizlilik Politikası</h1>
+<p><em>Son güncelleme: 7 Aralık 2026</em></p>
+<h2>Kısaca</h2>
+<p>Pito'yu hesap açmadan kullanabilirsin; o zaman hiçbir kişisel veri telefonundan çıkmaz. Hesapla giriş yapmak isteğe bağlıdır: yaparsan ilerlemen buluta yedeklenir ve haftalık liderlik tablosuna kendi seçtiğin kullanıcı adıyla katılırsın. Reklam, analiz ya da takip yoktur.</p>
+<h2>Telefonda saklananlar</h2>
+<p>Bitirdiğin dersler, XP, can, seri, günlük hedef, hatalı soruların listesi, Kod Alanı'na yazdığın kod ve ayarların cihazının içinde tutulur. Giriş yapmadıysan bu bilgiler geliştiriciye ya da başka birine gönderilmez.</p>
+<h2>Hesapla giriş yaparsan (isteğe bağlı)</h2>
+<p>Google ile (iPhone ve iPad'de Apple ile de) giriş yapabilirsin. Giriş ve yedek için Google'ın Firebase hizmeti (Firebase Authentication ve Cloud Firestore, sunucular Avrupa'da) kullanılır.</p>
+<p>Saklananlar:</p>
+<ul>
+<li><strong>Hesap bilgileri:</strong> Firebase'in verdiği kullanıcı kimliği. Google ile girişte Google hesabının e-posta adresi ve adı da Firebase'e iletilir. Apple ile girişte ad ve e-posta istenmez.</li>
+<li><strong>İlerleme yedeği:</strong> bitirdiğin dersler, XP, seri, günlük hedef, hatalı sorular, rekorlar ve başarımlar. Can sayısı ve Kod Alanı'ndaki kodun yedeklenmez.</li>
+<li><strong>Profil ve liderlik tablosu:</strong> kendi seçtiğin kullanıcı adı (ör. "python_ustasi"), hazır seçeneklerden seçtiğin profil hayvanı ve rengi, o haftaki XP'n. Giriş yapmış diğer kullanıcılar bunları görür. Gerçek adın ya da e-postan tabloda görünmez. Fotoğraf yüklenmez.</li>
+<li><strong>Arkadaşlar:</strong> arkadaş olarak eklediğin kişilerin kullanıcı kimlikleri, yalnızca senin hesabında saklanır. Arkadaşlar sekmesinde onların o haftaki XP'si gösterilir. Eklediğin kişiye bir bildirim gitmez.</li>
+<li><strong>Bildirimler:</strong> uygunsuz bir kullanıcı adını bildirirsen senin kimliğin, bildirilen kişinin kimliği ve adı saklanır.</li>
+</ul>
+<p>Bu veriler yalnızca yedeği geri yüklemek ve liderlik tablosunu göstermek için kullanılır; satılmaz, reklam ya da takip için kullanılmaz.</p>
+<h2>Kullanıcı adları ve uygunsuz içerik</h2>
+<p>Kullanıcı adları küfür ve hakarete karşı otomatik olarak süzülür. Uygunsuz bir adı liderlik tablosunda basılı tutarak bildirebilir ya da o kişiyi kendin için gizleyebilirsin. Bildirimler 24 saat içinde incelenir; uygunsuz adlar kaldırılır ve gerekirse hesap tablodan çıkarılır.</p>
+<h2>Abonelik (Pito Plus)</h2>
+<p>Satın alma ve abonelik işlemleri tamamen mağaza tarafından yürütülür: iPhone ve iPad'de Apple (App Store), Android'de Google (Google Play). Ödeme bilgilerin bize ulaşmaz; uygulama yalnızca mağazadan aboneliğin etkin olup olmadığını öğrenir.</p>
+<h2>Bildirimler</h2>
+<p>Günlük hatırlatmayı açarsan bildirimler telefonun kendisi tarafından kurulur (yerel bildirim). Hiçbir sunucu kullanılmaz. Hatırlatmayı istediğin zaman Ayarlar'dan kapatabilirsin.</p>
+<h2>Üçüncü taraflar</h2>
+<ul>
+<li><strong>Firebase (Google):</strong> yalnızca hesapla giriş yaparsan, yukarıda yazılan veriler için.</li>
+<li><strong>Python (Pyodide, MPL-2.0; CPython, PSF lisansı):</strong> Kod Alanı'ndaki kod tamamen telefonda çalışır; internete bağlanmaz ve hiçbir yere gönderilmez.</li>
+</ul>
+<p>Reklam ağı ya da analiz aracı yoktur.</p>
+<h2>Verilerini silmek</h2>
+<ul>
+<li><strong>Hesabı silmek:</strong> Profil → Ayarlar → Hesap → Hesabı sil. Hesabın, buluttaki yedeğin ve liderlik tablosundaki satırların hemen silinir.</li>
+<li><strong>Uygulamaya erişemiyorsan:</strong> pitoapp.destek@gmail.com adresine giriş yaptığın hesabın e-posta adresinden "Hesabımı sil" yazan bir e-posta gönder; hesabın ve buluttaki tüm verilerin en geç 30 gün içinde silinir.</li>
+<li><strong>Telefondaki ilerleme:</strong> Profil → Ayarlar → İlerlemeyi sıfırla. Uygulamayı silmek de telefondaki tüm verileri kaldırır.</li>
+</ul>
+<h2>Çocuklar</h2>
+<p>Pito her yaştan kullanıcıya uygundur. Hesap açmak isteğe bağlıdır; hesap açmadan hiçbir veri toplanmaz.</p>
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse güncel hâli bu sayfada yayımlanır.</p>
+<h2>İletişim</h2>
+<p>Soruların için: <a href="mailto:pitoapp.destek@gmail.com">pitoapp.destek@gmail.com</a></p>
+<hr>
+<h1 id="en">Pito · Privacy Policy (English)</h1>
+<p><em>Last updated: December 7, 2026</em></p>
+<p>You can use Pito without an account; then no personal data leaves your device. Your progress (completed lessons, XP, hearts, streak, daily goal, missed questions, code you write in the Code Area and settings) is stored on your device.</p>
+<p>Signing in with Google or Apple is optional. If you sign in, Google Firebase (Authentication and Cloud Firestore, servers in Europe) stores: your Firebase user ID (plus your Google account's email and name when you sign in with Google; Apple sign-in requests neither), a backup of your progress (not hearts or your code), and the username and animal avatar you choose (no photo uploads) with your weekly XP, which other signed-in users can see on the weekly leaderboard. Usernames are filtered for offensive words; you can report or hide a player by long-pressing their row, and reports (your ID, the reported user's ID and name) are reviewed within 24 hours. This data is used only to restore your progress and show the leaderboard; it is never sold or used for ads or tracking.</p>
+<p>Subscriptions (Pito Plus) are handled entirely by the store: Apple (App Store) on iPhone and iPad, Google (Google Play) on Android; we never receive your payment details.</p>
+<p>Daily reminders are local notifications; no server is used. The Code Area runs Python (Pyodide, CPython) fully on your device. There are no ad networks or analytics tools.</p>
+<p>Delete your account and all cloud data from Profile → Settings → Account → Delete account. Delete local progress from Profile → Settings → Reset progress, or by deleting the app. If you can't open the app, email pitoapp.destek@gmail.com from the email address of the account you signed in with and ask us to delete your account; it and all cloud data are deleted within 30 days.</p>
+<p>Contact: <a href="mailto:pitoapp.destek@gmail.com">pitoapp.destek@gmail.com</a></p>
+<hr>
+<h2 id="destek">Destek / Support</h2>
+<div class="support"><p>Pito ile ilgili soru, sorun ya da öneri için e-posta gönder: <a href="mailto:pitoapp.destek@gmail.com">pitoapp.destek@gmail.com</a><br>
+For questions or problems, email <a href="mailto:pitoapp.destek@gmail.com">pitoapp.destek@gmail.com</a>.</p></div>
+</main>
+</body>
+</html>
