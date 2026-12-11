@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pito · Arkadaş daveti</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#1d2433; --mute:#5b6475; --sun:#ffd45a; --bg:#fbfaf7; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#eceff4; --mute:#a3abba; --bg:#14171d; --card:#1e232c; } }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--sun); color:var(--ink); font:17px/1.5 -apple-system, system-ui, sans-serif; }
+  main { background:var(--card); max-width:380px; width:calc(100% - 40px); border-radius:28px;
+         padding:32px 24px 24px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+  .snake { font-size:64px; line-height:1; }
+  h1 { font-size:24px; margin:12px 0 4px; }
+  p { color:var(--mute); margin:0 0 20px; }
+  a.btn { display:block; border-radius:16px; padding:15px; font-weight:800; text-decoration:none; margin-top:10px; }
+  .open { background:#2b6cb0; color:#fff; box-shadow:0 4px 0 #1c4b7d; }
+  .store { background:transparent; color:var(--ink); border:2px solid color-mix(in srgb, var(--mute) 35%, transparent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="snake" aria-hidden="true">🐍</div>
+  <h1 id="title">Pito'ya davetlisin</h1>
+  <p id="text">Kod yazmayı her gün birkaç dakikayla öğren.</p>
+  <a class="btn open" id="open" href="#">PITO'DA AÇ</a>
+  <a class="btn store" id="play" href="https://play.google.com/store/apps/details?id=com.tahiraktas.pito">Google Play'den indir</a>
+</main>
+<script>
+  // Davet bağlantısı: ?n=kullaniciadi → uygulamada pito://u/kullaniciadi (o kişinin profili)
+  var name = (new URLSearchParams(location.search).get('n') || '').toLowerCase().replace(/^@/, '');
+  if (!/^[a-z0-9_.]{3,20}$/.test(name)) name = '';
+  var en = !/^tr\b/i.test(navigator.language || '');
+  var play = 'https://play.google.com/store/apps/details?id=com.tahiraktas.pito';
+  var t = en
+    ? { title: name ? '@' + name + ' invited you to Pito' : "You're invited to Pito",
+        text: 'Learn to code a few minutes a day. Open Pito to add ' + (name ? '@' + name : 'your friend') + ' as a friend.',
+        open: 'OPEN IN PITO', play: 'Get it on Google Play' }
+    : { title: name ? '@' + name + " seni Pito'ya davet etti" : "Pito'ya davetlisin",
+        text: 'Kod yazmayı her gün birkaç dakikayla öğren. ' + (name ? '@' + name + ' kişisini' : 'Arkadaşını') + " arkadaş eklemek için Pito'yu aç.",
+        open: "PITO'DA AÇ", play: "Google Play'den indir" };
+  document.documentElement.lang = en ? 'en' : 'tr';
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('text').textContent = t.text;
+  document.getElementById('play').textContent = t.play;
+  var open = document.getElementById('open');
+  open.textContent = t.open;
+  var app = 'pito://u/' + encodeURIComponent(name);
+  if (/android/i.test(navigator.userAgent)) {
+    // Uygulama yoksa Android doğrudan Play'e gider
+    app = 'intent://u/' + encodeURIComponent(name) + '#Intent;scheme=pito;package=com.tahiraktas.pito;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  }
+  open.href = app;
+  if (name) setTimeout(function () { location.href = app; }, 300);
+</script>
+</body>
+</html>
